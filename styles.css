@@ -1,0 +1,321 @@
+﻿@font-face {
+  font-family: "ZH Daziji";
+  src: url("./assets/fonts/ZH-daziji.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zhaohua A";
+  src: url("./assets/fonts/zhaohua-A.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ke01";
+  src: url("./assets/fonts/ke01.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@import url("https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap");
+
+:root {
+  --bg-top: #130808;
+  --bg-bottom: #2f1111;
+  --ink: #f7efef;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.32);
+  --accent: #d72626;
+  --accent-dark: #a61111;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  width: 100%;
+  font-family: "Ke01", "Zhaohua A", "ZH Daziji", "Ma Shan Zheng", "STKaiti", "KaiTi", "Microsoft YaHei", sans-serif;
+  background: radial-gradient(circle at 25% 10%, #4a1b1b 0%, transparent 45%),
+    linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  color: var(--ink);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+.game-shell {
+  width: 100vw;
+  min-height: 100vh;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  padding: 0;
+  opacity: 1;
+  transition: opacity 120ms ease;
+}
+
+.game-shell.scene-fade-out {
+  opacity: 0.18;
+}
+
+.game-shell.scene-fade-in {
+  opacity: 1;
+  transition: opacity 160ms ease;
+}
+
+.scene {
+  display: none;
+  min-height: 100vh;
+  padding: 32px 24px;
+}
+
+.scene.is-active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+}
+
+.scene-intro {
+  position: relative;
+  overflow: hidden;
+}
+
+.scene-intro .title {
+  transform: translateY(-20px);
+}
+
+.hero-bg-gif {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  filter: blur(1.6px) brightness(0.82) contrast(1.06);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.title {
+  margin: 0;
+  font-family: "Ke01", "Zhaohua A", "ZH Daziji", "Ma Shan Zheng", "STKaiti", "KaiTi", sans-serif;
+  font-size: clamp(4rem, 7.6vw, 6.6rem);
+  font-weight: 300;
+  letter-spacing: 3px;
+  opacity: 0.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-shadow:
+    0 0 1px rgba(0, 0, 0, 0.58),
+    0 6px 14px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(110, 0, 0, 0.22);
+}
+
+.scene-intro .title,
+.scene-intro .dialog-card {
+  position: relative;
+  z-index: 2;
+}
+
+.dialog-card {
+  width: min(640px, 90%);
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  backdrop-filter: blur(3px);
+  padding: 22px 20px;
+  text-align: center;
+}
+
+.soup-card {
+  width: auto;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  padding: 0;
+  transform: translateY(-16px);
+}
+
+.quiz-card {
+  width: min(860px, 95%);
+  text-align: left;
+}
+
+.question-card {
+  margin-bottom: 6px;
+}
+
+.submit-card {
+  text-align: center;
+}
+
+.quiz-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+}
+
+.quiz-option {
+  display: block;
+  margin: 8px 0;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  cursor: pointer;
+}
+
+.quiz-option input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  vertical-align: -4px;
+  position: relative;
+  cursor: pointer;
+}
+
+.quiz-option input:checked {
+  border-color: #2d6bff;
+  background: #2d6bff;
+}
+
+.quiz-feedback {
+  min-height: 1.3em;
+  margin: 12px 0 0;
+  color: #ff9f9f;
+  font-size: 1.15rem;
+}
+
+#quizSubmitBtn {
+  margin-top: 16px;
+  width: min(240px, 100%);
+}
+
+.soup-label {
+  margin: 0 0 10px;
+  font-size: 36px;
+  opacity: 0.8;
+  letter-spacing: 2px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.soup-text {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  line-height: 1.6;
+}
+
+.dialog-btn {
+  margin-top: 18px;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 26px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+  cursor: pointer;
+}
+
+.scene-intro #startGameBtn {
+  margin-top: 52px;
+}
+
+.dialog-btn:hover {
+  filter: brightness(1.08);
+}
+
+.dialog-btn:active {
+  transform: translateY(1px);
+}
+
+.question {
+  margin: 0;
+  color: #ff2a2a;
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  letter-spacing: 2px;
+  text-shadow: 0 0 18px rgba(255, 25, 25, 0.5);
+}
+
+.choice-grid {
+  width: min(760px, 95%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.choice-grid.single-column {
+  width: min(640px, 95%);
+  grid-template-columns: 1fr;
+}
+
+.choice-card {
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 16px 12px;
+  background: var(--card-bg);
+  color: var(--ink);
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.choice-card:hover {
+  border-color: rgba(255, 74, 74, 0.95);
+  background: rgba(255, 60, 60, 0.12);
+}
+
+.back-home-btn {
+  margin-top: auto;
+  width: min(640px, 95%);
+}
+
+.back-prev-btn {
+  width: min(640px, 95%);
+}
+
+.scene-sub .back-prev-btn {
+  margin-top: auto;
+}
+
+.scene-sub .back-home-btn {
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .scene {
+    min-height: 100vh;
+    padding: 24px 14px;
+  }
+
+  .hero-bg-gif {
+    filter: blur(2px) brightness(0.78) contrast(1.04);
+  }
+
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
