@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>夺命凶铃</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section id="scene-intro" class="scene scene-intro is-active">
+        <img class="hero-bg-gif" src="./assets/drip-bg.gif" alt="" aria-hidden="true" />
+        <h1 class="title">《夺命凶铃》</h1>
+        <div class="dialog-card soup-card">
+          <p class="soup-label">汤面</p>
+          <p class="soup-text">“叮铃铃，叮铃铃” 父亲死了</p>
+          <button id="startGameBtn" class="dialog-btn" type="button">开始游戏</button>
+        </div>
+      </section>
+
+      <section id="scene-options" class="scene scene-options" aria-live="polite">
+        <h2 class="question">你想了解什么？</h2>
+        <div class="choice-grid">
+          <button class="choice-card" type="button" data-target="scene-a">A 出场者</button>
+          <button class="choice-card" type="button" data-target="scene-b">B 奇怪的声音</button>
+          <button class="choice-card" type="button" data-target="scene-c">C 我需要些提示</button>
+          <button class="choice-card" type="button" data-target="scene-d">D 我已经知道真相了！</button>
+        </div>
+        <button class="choice-card back-home-btn" type="button" data-target="scene-intro">
+          回到主页面
+        </button>
+      </section>
+
+      <section id="scene-a" class="scene scene-sub" aria-live="polite">
+        <h2 class="question">关于出场者</h2>
+        <div class="choice-grid single-column">
+          <button class="choice-card" type="button" data-target="scene-a1">A1 父亲和我有血缘关系吗</button>
+          <button class="choice-card" type="button" data-target="scene-a2">A2 我导致（直接或间接）了谁的死亡吗？</button>
+          <button class="choice-card" type="button" data-target="scene-a3">A3 故事还有第三者？</button>
+        </div>
+        <button class="choice-card back-prev-btn" type="button" data-action="back">
+          返回上一层
+        </button>
+        <button class="choice-card back-home-btn" type="button" data-target="scene-intro">
+          回到主页面
+        </button>
+      </section>
+
+      <section id="scene-a1" class="scene scene-sub" aria-live="polite">
+        <h2 class="question">A1 回答</h2>
+        <div class="dialog-card hint-card">
+          <p class="soup-text">否！</p>
+        </div>
+        <button class="choice-card back-prev-btn" type="button" data-action="back">
+          返回上一层
+        </button>
+        <button class="choice-card back-home-btn" type="button" data-target="scene-intro">
+          回到主页面
+        </button>
+      </section>
+
+      <section id="scene-a2" class="scene scene-sub" aria-live="polite">
+        <h2 class="question">A2 回答</h2>
+        <div class="dialog-card hint-card">
+          <p class="soup-text">是！</p>
+        </div>
+        <button class="choice-card back-prev-btn" type="button" data-action="back">
+          返回上一层
+        </button>
+        <button class="choice-card back-home-btn" type="button" data-target="scene-intro">
+          回到主页面
+        </button>
+      </section>
+
+      <section id="scene-a3" class="scene scene-sub" aria-live="polite">
+        <h2 class="question">A3 回答</h2>
+        <div class="dialog-card hint-card">
+          <p class="soup-text">是！</p>
+        </div>
+        <button class="choice-card back-prev-btn" type="button" data-action="back">
+          返回上一层
+        </button>
+        <button class="choice-card back-home-btn" type="button" data-target="scene-intro">
+          回到主页面
+        </button>
+      </section>
+
+      <section id="scene-b" class="scene scene-sub" aria-live="polite">
+        <h2 class="question">关于奇怪的声音</h2>
+        <div class="choice-grid single-column">
+          <button class="choice-card" type="button">B1 声音导致了死亡吗？</button>
+          <button class="choice-card" type="button">B2 声音产生的机制</button>
+          <button class="choice-card" type="button">B3 导致声音的是</button>
+        </div>
+        <button class="choice-card back-prev-btn" type="button" data-action="back">
+          返回上一层
+        </button>
+        <button class="choice-card back-home-btn" type="button" data-target="scene-intro">
+          回到主页面
+        </button>
+      </section>
+
+      <section id="scene-c" class="scene scene-sub" aria-live="polite">
+        <h2 class="question">提示</h2>
+        <div class="dialog-card hint-card">
+          <p class="soup-text">我和父亲是某种特殊的职业/工作，并且需要一些“帮手”</p>
+        </div>
+        <button class="choice-card back-prev-btn" type="button" data-action="back">
+          返回上一层
+        </button>
+        <button class="choice-card back-home-btn" type="button" data-target="scene-intro">
+          回到主页面
+        </button>
+      </section>
+
+      <section id="scene-d" class="scene scene-sub" aria-live="polite">
+        <h2 class="question">真相挑战</h2>
+        <div class="dialog-card quiz-card question-card">
+          <p class="quiz-title">1. 父亲实际和我的关系是？</p>
+          <label class="quiz-option"><input type="radio" name="d-q1" value="A" /> A. 收养我的远房亲戚</label>
+          <label class="quiz-option"><input type="radio" name="d-q1" value="B" /> B. 雇佣童工的雇主</label>
+          <label class="quiz-option"><input type="radio" name="d-q1" value="C" /> C. 一个团队不相关的两人</label>
+        </div>
+        <div class="dialog-card quiz-card question-card">
+          <p class="quiz-title">2. 我在这个故事中扮演的身份？</p>
+          <label class="quiz-option"><input type="radio" name="d-q2" value="A" /> A. 有意识利用了其他人或物</label>
+          <label class="quiz-option"><input type="radio" name="d-q2" value="B" /> B. 无意中导致了某些事</label>
+          <label class="quiz-option"><input type="radio" name="d-q2" value="C" /> C. 无意中被其他人或物利用</label>
+        </div>
+        <div class="dialog-card quiz-card submit-card">
+          <button id="quizSubmitBtn" class="dialog-btn" type="button">提交</button>
+        </div>
+        <button class="choice-card back-prev-btn" type="button" data-action="back">
+          返回上一层
+        </button>
+        <button class="choice-card back-home-btn" type="button" data-target="scene-intro">
+          回到主页面
+        </button>
+      </section>
+
+      <section id="scene-d-success" class="scene scene-sub" aria-live="polite">
+        <h2 class="question">恭喜你答对了！</h2>
+        <button class="choice-card back-home-btn" type="button" data-target="scene-intro">
+          回到主页面
+        </button>
+      </section>
+
+      <section id="scene-d-fail" class="scene scene-sub" aria-live="polite">
+        <h2 class="question">回答错误</h2>
+        <div class="dialog-card hint-card">
+          <p id="quizFailText" class="soup-text"></p>
+        </div>
+        <button class="choice-card back-prev-btn" type="button" data-action="back">
+          返回上一层
+        </button>
+        <button class="choice-card back-home-btn" type="button" data-target="scene-intro">
+          回到主页面
+        </button>
+      </section>
+    </main>
+
+    <script src="./game.js?v=20260413-3"></script>
+  </body>
+</html>

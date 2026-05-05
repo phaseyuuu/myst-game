@@ -111,6 +111,109 @@ select {
   z-index: 1;
 }
 
+.scene-rain-intro {
+  background: #090a0d;
+}
+
+.scene-rain-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.022) 0,
+      rgba(255, 255, 255, 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scene-rain-intro .hero-bg-portrait {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.9;
+  filter: brightness(0.65) contrast(1.04) saturate(1.06) blur(1.8px);
+  z-index: 1;
+}
+
+.scene-rain-intro .title,
+.scene-rain-intro .dialog-card {
+  z-index: 2;
+}
+
+.scene-rain-intro .title {
+  margin-left: 0;
+}
+
+.scene-rain-intro .soup-card {
+  margin-left: 0;
+  width: min(980px, 86vw);
+  max-width: min(980px, 86vw);
+  margin-inline: auto;
+}
+
+.scene-rain-intro .soup-text {
+  max-width: min(980px, 86vw);
+  margin: 0 auto;
+  font-size: clamp(1.55rem, 2.25vw, 2.25rem);
+  line-height: 1.72;
+  text-wrap: pretty;
+  white-space: normal;
+}
+
+.yumei-game .scene-options,
+.yumei-game .scene-sub {
+  position: relative;
+  overflow: hidden;
+  background: #090a0d;
+}
+
+.yumei-game .scene-options::before,
+.yumei-game .scene-sub::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("./assets/yumei-wide-warm.png");
+  background-size: cover;
+  background-position: center center;
+  filter: brightness(0.65) contrast(1.04) saturate(1.06) blur(2.1px);
+  transform: scale(1.02);
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.yumei-game .scene-options::after,
+.yumei-game .scene-sub::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.022) 0,
+      rgba(255, 255, 255, 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  opacity: 0.16;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.yumei-game .scene-options > *,
+.yumei-game .scene-sub > * {
+  position: relative;
+  z-index: 2;
+}
+
 .title {
   margin: 0;
   font-family: "Ke01", "Zhaohua A", "ZH Daziji", "Ma Shan Zheng", "STKaiti", "KaiTi", sans-serif;
@@ -312,6 +415,91 @@ select {
   }
 
   .choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scene-rain-intro .hero-bg-portrait {
+    width: 100%;
+    object-position: center center;
+    opacity: 0.84;
+  }
+
+  .scene-rain-intro .soup-card,
+  .scene-rain-intro .soup-text {
+    width: min(92vw, 680px);
+    max-width: min(92vw, 680px);
+  }
+}
+
+.hub-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(180, 30, 30, 0.2) 0%, transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(130, 10, 10, 0.16) 0%, transparent 38%),
+    linear-gradient(160deg, #090606 0%, #1a0b0b 52%, #0a0606 100%);
+}
+
+.hub-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.hub-panel {
+  width: min(860px, 96vw);
+  padding: 48px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(4px);
+  text-align: center;
+}
+
+.hub-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+  color: #f6ecec;
+  letter-spacing: 2px;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.52);
+}
+
+.hub-subtitle {
+  margin: 16px 0 28px;
+  color: rgba(246, 236, 236, 0.75);
+  font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+}
+
+.hub-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.hub-dialog-btn {
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 14px;
+  padding: 18px 14px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f9f1f1;
+  text-decoration: none;
+  font-size: clamp(1.25rem, 2.4vw, 1.85rem);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hub-dialog-btn:hover {
+  border-color: rgba(255, 84, 84, 0.95);
+  background: rgba(255, 60, 60, 0.13);
+}
+
+@media (max-width: 700px) {
+  .hub-panel {
+    padding: 34px 16px;
+  }
+
+  .hub-actions {
     grid-template-columns: 1fr;
   }
 }
